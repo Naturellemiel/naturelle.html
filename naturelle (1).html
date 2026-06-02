@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natur'elle — Miel de Savane Pur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or:#C8922A; --or-clair:#E8B84B; --or-pale:#F5D98A;
+  --brun:#5C3317; --brun-med:#7A4828;
+  --creme:#FDF6E9; --creme2:#FAF0D7;
+  --vert:#3D6B45; --blanc:#FFFFFF;
+  --texte:#2C1A0E; --gris:#8A7060;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--texte);background:var(--creme);overflow-x:hidden}
+
+/* ── ADMIN TOGGLE ── */
+#admin-toggle {
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--brun);color:var(--blanc);
+  border:none;border-radius:50px;padding:12px 22px;
+  font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;
+  cursor:pointer;box-shadow:0 8px 28px rgba(92,51,23,.45);
+  display:flex;align-items:center;gap:8px;
+  transition:all .3s;letter-spacing:.5px;
+}
+#admin-toggle:hover{background:var(--or);transform:translateY(-2px)}
+
+/* ── ADMIN PANEL ── */
+#admin-panel {
+  position:fixed;top:0;right:-520px;width:500px;height:100vh;
+  background:#1a0e06;z-index:10000;
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 48px rgba(0,0,0,.5);
+  transition:right .4s cubic-bezier(.22,1,.36,1);
+  font-family:'Nunito',sans-serif;
+}
+#admin-panel.open{right:0}
+.admin-header{padding:24px 28px 20px;background:#0e0704;border-bottom:1px solid rgba(200,146,42,.2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.admin-header h2{color:var(--or-pale);font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:10px}
+.admin-close{background:rgba(255,255,255,.08);border:none;color:var(--or-pale);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background .2s}
+.admin-close:hover{background:rgba(200,146,42,.3)}
+.admin-tabs{display:flex;border-bottom:1px solid rgba(200,146,42,.15);flex-shrink:0}
+.admin-tab{flex:1;padding:13px 8px;background:none;border:none;color:rgba(253,246,233,.45);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .2s}
+.admin-tab.active{color:var(--or-pale);border-bottom-color:var(--or)}
+.admin-body{flex:1;overflow-y:auto;padding:20px 28px 28px}
+.admin-body::-webkit-scrollbar{width:4px}
+.admin-body::-webkit-scrollbar-thumb{background:rgba(200,146,42,.3);border-radius:4px}
+.admin-section{margin-bottom:28px}
+.admin-section-title{color:var(--or);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.admin-section-title::after{content:'';flex:1;height:1px;background:rgba(200,146,42,.2)}
+.field-group{margin-bottom:14px}
+.field-label{color:rgba(253,246,233,.5);font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;display:block}
+.field-input,.field-textarea,.field-select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(200,146,42,.2);border-radius:10px;padding:10px 14px;color:var(--creme);font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.field-input:focus,.field-textarea:focus{border-color:var(--or);background:rgba(200,146,42,.08)}
+.field-textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field-select{cursor:pointer}
+.field-select option{background:#1a0e06}
+.admin-btn{width:100%;padding:12px;border-radius:30px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .25s;letter-spacing:.5px}
+.admin-btn-primary{background:var(--or);color:var(--blanc);margin-bottom:10px}
+.admin-btn-primary:hover{background:var(--brun-med)}
+.admin-btn-secondary{background:rgba(255,255,255,.06);color:var(--or-pale);border:1px solid rgba(200,146,42,.2)}
+.admin-btn-secondary:hover{background:rgba(200,146,42,.12)}
+.admin-btn-danger{background:rgba(200,50,50,.15);color:#f87171;border:1px solid rgba(200,50,50,.2)}
+.admin-btn-danger:hover{background:rgba(200,50,50,.25)}
+.admin-btn-sm{width:auto;padding:7px 14px;font-size:.75rem;border-radius:20px;margin-top:0}
+.admin-card-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.admin-card-item{background:rgba(255,255,255,.04);border:1px solid rgba(200,146,42,.15);border-radius:12px;padding:14px 16px}
+.admin-card-item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.admin-card-item-title{color:var(--or-pale);font-weight:700;font-size:.85rem}
+.admin-card-item-actions{display:flex;gap:6px}
+.img-upload-area{border:2px dashed rgba(200,146,42,.3);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:10px}
+.img-upload-area:hover{border-color:var(--or);background:rgba(200,146,42,.06)}
+.img-upload-area input{display:none}
+.img-upload-label{color:rgba(253,246,233,.45);font-size:.82rem;line-height:1.7}
+.img-upload-label strong{color:var(--or-pale);display:block;font-size:1.5rem;margin-bottom:6px}
+.img-preview-wrap{position:relative;margin-bottom:10px}
+.img-preview{width:100%;max-height:140px;object-fit:cover;border-radius:10px;display:none}
+.img-preview.show{display:block}
+.img-remove{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.9rem;display:none}
+.img-preview.show + .img-remove{display:flex;align-items:center;justify-content:center}
+.admin-tip{background:rgba(200,146,42,.08);border:1px solid rgba(200,146,42,.2);border-radius:10px;padding:12px 14px;color:rgba(253,246,233,.55);font-size:.78rem;line-height:1.65;margin-bottom:16px}
+.admin-tip strong{color:var(--or-pale)}
+.admin-tip.whatsapp-tip{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.25);color:rgba(200,255,210,.7)}
+.admin-tip.whatsapp-tip strong{color:#4ade80}
+.apply-btn{position:sticky;bottom:0;padding:16px 28px;background:#0e0704;border-top:1px solid rgba(200,146,42,.15);flex-shrink:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:998;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(253,246,233,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,146,42,.15);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(92,51,23,.1)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--brun);text-decoration:none}
+.nav-logo span{color:var(--or);font-style:italic}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:600;letter-spacing:.5px;color:var(--brun);text-decoration:none;text-transform:uppercase;position:relative;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--or);transition:width .3s}
+.nav-links a:hover{color:var(--or)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--or)!important;color:var(--blanc)!important;padding:10px 22px!important;border-radius:30px!important;font-weight:700!important;transition:background .25s!important}
+.nav-cta:hover{background:var(--brun)!important}
+.nav-cta::after{display:none!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:var(--brun)}
+
+/* ── HERO ── */
+#accueil{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 5% 60px;background:linear-gradient(135deg,var(--creme) 0%,var(--creme2) 60%,#EDE0C4 100%);position:relative;overflow:hidden}
+#accueil::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(200,146,42,.18) 0%,transparent 70%);border-radius:50%;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08);opacity:.7}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(61,107,69,.12);border:1px solid rgba(61,107,69,.3);color:var(--vert);padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;animation:fadeUp .8s ease both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1;font-weight:800;color:var(--brun);margin-bottom:20px;animation:fadeUp .8s .15s ease both}
+.hero-title .accent{color:var(--or);font-style:italic}
+.hero-sub{font-size:1.05rem;color:var(--gris);line-height:1.75;max-width:480px;margin-bottom:36px;animation:fadeUp .8s .3s ease both}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+.btn-primary{background:var(--or);color:var(--blanc);padding:14px 32px;border-radius:40px;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 8px 24px rgba(200,146,42,.4);transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--brun);transform:translateY(-3px)}
+.btn-secondary{background:transparent;color:var(--brun);padding:14px 32px;border-radius:40px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid var(--brun);transition:all .3s}
+.btn-secondary:hover{background:var(--brun);color:var(--blanc)}
+.hero-stats{display:flex;gap:32px;margin-top:48px;animation:fadeUp .8s .6s ease both}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--or)}
+.stat-label{font-size:.8rem;color:var(--gris);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative;z-index:2;animation:fadeIn 1.2s .3s ease both}
+.honey-jar-wrap{position:relative;width:380px;height:420px;display:flex;align-items:center;justify-content:center}
+.honey-blob{position:absolute;width:320px;height:320px;background:radial-gradient(ellipse at 40% 35%,var(--or-pale) 0%,var(--or) 50%,var(--brun-med) 100%);border-radius:60% 40% 55% 45%/55% 45% 60% 40%;animation:morph 8s ease-in-out infinite;box-shadow:0 20px 60px rgba(200,146,42,.4)}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45%/55% 45% 60% 40%}33%{border-radius:45% 55% 40% 60%/60% 40% 55% 45%}66%{border-radius:55% 45% 60% 40%/40% 60% 45% 55%}}
+.honey-hero-img{position:relative;z-index:2;width:260px;height:260px;object-fit:cover;border-radius:50%;box-shadow:0 16px 48px rgba(92,51,23,.35);display:none}
+.honey-hero-img.show{display:block}
+.honey-icon{position:relative;z-index:2;font-size:7rem;filter:drop-shadow(0 8px 16px rgba(92,51,23,.3));animation:float 4s ease-in-out infinite}
+.honey-icon.hidden{display:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.floating-tag{position:absolute;background:var(--blanc);border-radius:16px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:.8rem;font-weight:700;color:var(--brun);display:flex;align-items:center;gap:6px;animation:float 4s ease-in-out infinite}
+.ft1{top:30px;left:10px;animation-delay:-1s}.ft2{bottom:60px;right:0;animation-delay:-2.5s}.ft3{top:50%;left:-10px;animation-delay:-.5s}
+
+/* ── VALEURS ── */
+.valeurs-banner{background:var(--brun);padding:22px 5%;display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.valeur-item{color:var(--or-pale);font-size:.85rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.valeur-item::before{content:'✦';color:var(--or);font-size:.7rem}
+
+/* ── SECTIONS ── */
+section{padding:90px 5%}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.section-label::before{content:'';width:30px;height:2px;background:var(--or)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.2;color:var(--brun);margin-bottom:16px}
+.section-title em{font-style:italic;color:var(--or)}
+.section-sub{font-size:1rem;color:var(--gris);line-height:1.75;max-width:560px}
+
+/* ── À PROPOS ── */
+#apropos{background:var(--blanc);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.apropos-card{background:linear-gradient(135deg,var(--creme) 0%,var(--creme2) 100%);border-radius:32px;padding:48px 40px;position:relative;overflow:hidden}
+.apropos-card-img{width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:20px;display:none}
+.apropos-card-img.show{display:block}
+.apropos-card::before{content:'🍯';font-size:8rem;position:absolute;right:-20px;bottom:-10px;opacity:.12}
+.apropos-map{background:var(--brun);color:var(--creme);border-radius:20px;padding:24px 28px;margin-top:20px;display:flex;align-items:center;gap:16px}
+.map-icon{font-size:2.5rem}
+.map-text h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--or-pale)}
+.map-text p{font-size:.85rem;color:rgba(253,246,233,.6);margin-top:4px}
+.apropos-points{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+.point{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--creme);border-radius:16px;border-left:4px solid var(--or);transition:transform .3s}
+.point:hover{transform:translateX(6px)}
+.point-icon{font-size:1.8rem;flex-shrink:0}
+.point-text h4{font-weight:700;font-size:.95rem;color:var(--brun);margin-bottom:4px}
+.point-text p{font-size:.85rem;color:var(--gris);line-height:1.6}
+
+/* ── OFFRES ── */
+#offres{background:var(--creme2)}
+.offres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.offre-card{background:var(--blanc);border-radius:24px;overflow:hidden;box-shadow:0 4px 24px rgba(92,51,23,.08);transition:transform .3s,box-shadow .3s;position:relative}
+.offre-card:hover{transform:translateY(-8px);box-shadow:0 16px 48px rgba(92,51,23,.16)}
+.offre-card.featured{border:3px solid var(--or)}
+.offre-badge{position:absolute;top:16px;right:16px;background:var(--or);color:var(--blanc);font-size:.7rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.offre-img{height:200px;background:linear-gradient(135deg,var(--creme2),var(--or-pale));display:flex;align-items:center;justify-content:center;font-size:5rem;overflow:hidden;position:relative}
+.offre-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.offre-img .offre-emoji{position:relative;z-index:1}
+.offre-body{padding:28px 28px 32px}
+.offre-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;color:var(--brun);margin-bottom:8px}
+.offre-desc{font-size:.88rem;color:var(--gris);line-height:1.65;margin-bottom:20px}
+.offre-features{list-style:none;margin-bottom:24px;display:flex;flex-direction:column;gap:8px}
+.offre-features li{font-size:.83rem;color:var(--texte);display:flex;align-items:center;gap:8px}
+.offre-features li::before{content:'✓';color:var(--vert);font-weight:800}
+.offre-price{display:flex;align-items:baseline;gap:6px;margin-bottom:20px}
+.price-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--or)}
+.price-unit{font-size:.8rem;color:var(--gris);font-weight:600}
+.btn-offre{width:100%;padding:13px;border-radius:40px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all .3s;text-decoration:none;display:block;text-align:center;font-family:'Nunito',sans-serif}
+.btn-offre-or{background:var(--or);color:var(--blanc)}.btn-offre-or:hover{background:var(--brun)}
+.btn-offre-out{background:transparent;color:var(--brun);border:2px solid var(--brun)}.btn-offre-out:hover{background:var(--brun);color:var(--blanc)}
+.offres-note{text-align:center;margin-top:40px;font-size:.85rem;color:var(--gris);line-height:1.65}
+.offres-note strong{color:var(--vert)}
+
+/* ── POURQUOI ── */
+#pourquoi{background:linear-gradient(160deg,var(--brun) 0%,#3D1F0A 100%);position:relative;overflow:hidden}
+.pourquoi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.raison-card{background:rgba(255,255,255,.06);border:1px solid rgba(200,146,42,.2);border-radius:20px;padding:32px 24px;text-align:center;transition:background .3s,transform .3s}
+.raison-card:hover{background:rgba(200,146,42,.12);transform:translateY(-4px)}
+.raison-icon{font-size:2.8rem;margin-bottom:16px;display:block}
+.raison-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--or-pale);margin-bottom:10px}
+.raison-desc{font-size:.83rem;color:rgba(253,246,233,.6);line-height:1.65}
+
+/* ── TEMOIGNAGES ── */
+#temoignages{background:var(--blanc)}
+.temoignages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.temoignage-card{background:var(--creme);border-radius:20px;padding:32px;position:relative;transition:transform .3s}
+.temoignage-card:hover{transform:translateY(-4px)}
+.temoignage-card::before{content:'"';font-family:'Playfair Display',serif;font-size:6rem;line-height:.8;color:var(--or);opacity:.25;position:absolute;top:20px;left:24px}
+.stars{color:var(--or);font-size:1rem;margin-bottom:16px}
+.temoignage-text{font-size:.9rem;color:var(--texte);line-height:1.7;font-style:italic;margin-bottom:24px;position:relative;z-index:1}
+.temoignage-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--brun));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;overflow:hidden}
+.author-avatar img{width:100%;height:100%;object-fit:cover}
+.author-info h5{font-weight:700;font-size:.9rem;color:var(--brun)}
+.author-info span{font-size:.78rem;color:var(--gris)}
+
+/* ── FAQ ── */
+#faq{background:var(--creme2)}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--blanc);border-radius:16px;overflow:hidden}
+.faq-question{width:100%;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;color:var(--brun);text-align:left;transition:background .2s}
+.faq-question:hover{background:var(--creme)}
+.faq-chevron{font-size:1.2rem;color:var(--or);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-answer{max-height:300px}
+.faq-answer p{padding:16px 24px 22px;font-size:.87rem;color:var(--gris);line-height:1.75;border-top:1px solid var(--creme2)}
+
+/* ── CONTACT ── */
+#contact{background:linear-gradient(135deg,var(--creme) 0%,var(--creme2) 100%);display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.contact-details{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;padding:18px;background:var(--blanc);border-radius:16px}
+.ci-icon{font-size:1.6rem;flex-shrink:0}
+.ci-info h4{font-weight:700;font-size:.88rem;color:var(--brun);margin-bottom:3px}
+.ci-info p{font-size:.83rem;color:var(--gris);line-height:1.5}
+.contact-form-wrap{background:var(--blanc);border-radius:28px;padding:44px;box-shadow:0 8px 40px rgba(92,51,23,.1)}
+.form-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--brun);margin-bottom:8px}
+.form-sub{font-size:.85rem;color:var(--gris);margin-bottom:32px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.8rem;font-weight:700;color:var(--brun);text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{padding:13px 16px;border:2px solid var(--creme2);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--texte);background:var(--creme);transition:border-color .25s;outline:none;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(200,146,42,.12)}
+.form-group textarea{resize:vertical;min-height:110px}
+
+/* WhatsApp button */
+.btn-whatsapp{
+  width:100%;margin-top:24px;padding:16px;border:none;border-radius:40px;
+  background:#25D366;color:#fff;
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 24px rgba(37,211,102,.35);
+  text-decoration:none;
+}
+.btn-whatsapp:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.45)}
+.btn-whatsapp svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
+.wa-note{text-align:center;margin-top:12px;font-size:.78rem;color:var(--gris);line-height:1.6}
+
+/* ── FOOTER ── */
+footer{background:#1E0D04;color:rgba(253,246,233,.55);padding:48px 5% 32px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:40px;border-bottom:1px solid rgba(200,146,42,.15)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--creme);margin-bottom:14px}
+.footer-logo span{color:var(--or);font-style:italic}
+.footer-desc{font-size:.85rem;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{color:rgba(253,246,233,.55);text-decoration:none;font-size:.85rem;transition:color .2s}
+.footer-col ul a:hover{color:var(--or-pale)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.78rem}
+.heart{color:var(--or)}
+.social-links{display:flex;gap:12px}
+.social-link{width:36px;height:36px;background:rgba(200,146,42,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s;font-size:.9rem}
+.social-link:hover{background:var(--or)}
+.social-link.whatsapp-social:hover{background:#25D366}
+
+/* ── WHATSAPP FLOTTANT ── */
+#wa-float {
+  position:fixed;bottom:88px;right:24px;z-index:9998;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+#wa-float-btn {
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.5);
+  transition:all .3s;
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+#wa-float-btn:hover{transform:scale(1.12);box-shadow:0 10px 32px rgba(37,211,102,.6)}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.5)}50%{box-shadow:0 6px 32px rgba(37,211,102,.75),0 0 0 10px rgba(37,211,102,.08)}}
+#wa-float-btn svg{width:28px;height:28px;fill:#fff}
+#wa-float-tooltip {
+  background:#1a0e06;color:var(--or-pale);
+  padding:9px 16px;border-radius:20px;
+  font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+  border:1px solid rgba(200,146,42,.2);
+  opacity:0;transform:translateX(10px);
+  transition:all .3s;pointer-events:none;
+}
+#wa-float:hover #wa-float-tooltip,
+#wa-float-tooltip.show { opacity:1;transform:translateX(0); }
+
+/* Bouton WA inline dans les sections */
+.wa-section-btn {
+  display:inline-flex;align-items:center;gap:8px;
+  background:#25D366;color:#fff;
+  padding:11px 24px;border-radius:40px;
+  font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:800;
+  text-decoration:none;cursor:pointer;border:none;
+  box-shadow:0 6px 18px rgba(37,211,102,.35);
+  transition:all .3s;margin-top:8px;
+}
+.wa-section-btn:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.45)}
+.wa-section-btn svg{width:18px;height:18px;fill:#fff;flex-shrink:0}
+.wa-section-btn.dark{background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.4);color:#4ade80}
+.wa-section-btn.dark:hover{background:#25D366;color:#fff}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.offres-grid{grid-template-columns:1fr 1fr}.pourquoi-grid{grid-template-columns:repeat(2,1fr)}#apropos{grid-template-columns:1fr;gap:40px}#contact{grid-template-columns:1fr;gap:40px}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){#accueil{grid-template-columns:1fr;text-align:center}.hero-visual{display:none}.hero-sub{margin:0 auto 36px}.hero-btns,.hero-stats{justify-content:center}.nav-links{display:none}.burger{display:flex}.offres-grid,.temoignages-grid{grid-template-columns:1fr}.pourquoi-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr;gap:32px}#admin-panel{width:100%;right:-100%}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NUMÉRO WHATSAPP — MODIFIER ICI
+     Format international sans + ni espaces
+     Exemple: 237699000000
+════════════════════════════════════════ -->
+<script>
+  // ╔══════════════════════════════════════╗
+  // ║  REMPLACEZ PAR VOTRE VRAI NUMÉRO    ║
+  // ║  237 + votre numéro sans le 0        ║
+  // ║  Exemple: 237699123456              ║
+  // ╚══════════════════════════════════════╝
+  const WA_NUMBER = "237600000000"; // ← MODIFIER ICI
+</script>
+
+<!-- ══════ ADMIN TOGGLE ══════ -->
+<button id="admin-toggle" onclick="toggleAdmin()">✏️ Modifier le site</button>
+
+<!-- u2550u2550u2550u2550u2550u2550 WHATSAPP FLOTTANT u2550u2550u2550u2550u2550u2550 -->
+<div id="wa-float">
+  <div id="wa-float-tooltip">Commander sur WhatsApp ud83dudc4b</div>
+  <button id="wa-float-btn" onclick="waFloat()" title="Commander sur WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<!-- ══════ ADMIN PANEL ══════ -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <h2>🛠️ Éditeur Natur'elle</h2>
+    <button class="admin-close" onclick="toggleAdmin()">✕</button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="showTab('tab-general',this)">Général</button>
+    <button class="admin-tab" onclick="showTab('tab-offres',this)">Offres</button>
+    <button class="admin-tab" onclick="showTab('tab-avis',this)">Avis</button>
+    <button class="admin-tab" onclick="showTab('tab-faq',this)">FAQ</button>
+    <button class="admin-tab" onclick="showTab('tab-contact',this)">Contact</button>
+  </div>
+  <div class="admin-body">
+
+    <!-- TAB GÉNÉRAL -->
+    <div id="tab-general">
+      <div class="admin-tip"><strong>💡 Comment ça marche ?</strong><br>Modifiez les champs puis cliquez sur <strong>Appliquer</strong>. Les images sont intégrées directement dans le site.</div>
+      <div class="admin-section">
+        <div class="admin-section-title">Image Hero</div>
+        <div class="img-upload-area" onclick="document.getElementById('heroImgInput').click()">
+          <div class="img-preview-wrap"><img id="heroImgPreview" class="img-preview" src="" alt=""><button class="img-remove" onclick="removeHeroImg(event)">✕</button></div>
+          <input type="file" id="heroImgInput" accept="image/*" onchange="previewHeroImg(this)">
+          <div class="img-upload-label"><strong>📷</strong>Photo principale du site<br><small>PNG, JPG, WEBP</small></div>
+        </div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">Accroche principale</div>
+        <div class="field-group"><label class="field-label">Badge</label><input class="field-input" id="f-badge" value="🌿 100% Bio · Foumban, Cameroun"></div>
+        <div class="field-group"><label class="field-label">Titre ligne 1</label><input class="field-input" id="f-title1" value="Le miel de savane,"></div>
+        <div class="field-group"><label class="field-label">Titre ligne 2 (italique doré)</label><input class="field-input" id="f-title2" value="pur comme nature."></div>
+        <div class="field-group"><label class="field-label">Sous-titre</label><textarea class="field-textarea" id="f-sub">Récolté artisanalement dans les savanes de l'Ouest Cameroun, notre miel est un trésor naturel — sans additifs, sans chauffage, sans compromis sur la qualité.</textarea></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">3 statistiques</div>
+        <div class="field-group"><label class="field-label">Stat 1 — Valeur</label><input class="field-input" id="f-s1v" value="100%"></div>
+        <div class="field-group"><label class="field-label">Stat 1 — Label</label><input class="field-input" id="f-s1l" value="Naturel & Bio"></div>
+        <div class="field-group"><label class="field-label">Stat 2 — Valeur</label><input class="field-input" id="f-s2v" value="Foyet"></div>
+        <div class="field-group"><label class="field-label">Stat 2 — Label</label><input class="field-input" id="f-s2l" value="Foumban, Cameroun"></div>
+        <div class="field-group"><label class="field-label">Stat 3 — Valeur</label><input class="field-input" id="f-s3v" value="Artisan"></div>
+        <div class="field-group"><label class="field-label">Stat 3 — Label</label><input class="field-input" id="f-s3l" value="Récolte manuelle"></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">Section À propos</div>
+        <div class="img-upload-area" onclick="document.getElementById('aproposImgInput').click()">
+          <div class="img-preview-wrap"><img id="aproposImgPreview" class="img-preview" src="" alt=""><button class="img-remove" onclick="removeAproposImg(event)">✕</button></div>
+          <input type="file" id="aproposImgInput" accept="image/*" onchange="previewAproposImg(this)">
+          <div class="img-upload-label"><strong>📷</strong>Photo carte À propos (optionnel)</div>
+        </div>
+        <div class="field-group"><label class="field-label">Titre carte</label><input class="field-input" id="f-ap-ct" value="La savane de l'Ouest Cameroun"></div>
+        <div class="field-group"><label class="field-label">Texte carte</label><textarea class="field-textarea" id="f-ap-cx">Nichée dans les hauts plateaux de la région de l'Ouest, la savane de Foyet offre une biodiversité exceptionnelle. Nos abeilles butinent des fleurs sauvages préservées, loin de toute pollution industrielle.</textarea></div>
+        <div class="field-group"><label class="field-label">Localisation ligne 1</label><input class="field-input" id="f-loc1" value="Foyet, Foumban"></div>
+        <div class="field-group"><label class="field-label">Localisation ligne 2</label><input class="field-input" id="f-loc2" value="Région de l'Ouest Cameroun · Altitude 1 000–1 400 m"></div>
+        <div class="field-group"><label class="field-label">Texte introductif</label><textarea class="field-textarea" id="f-ap-tx">Natur'elle est née d'une conviction simple : le meilleur miel est celui qui respecte la nature, l'abeille et le consommateur. Notre entreprise unipersonnelle valorise le terroir camerounais avec fierté.</textarea></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">Note de livraison</div>
+        <div class="field-group"><textarea class="field-textarea" id="f-livraison">📦 Livraison disponible à Foumban, Bafoussam et Yaoundé · Commandes en gros bienvenues · Contactez-nous pour un devis personnalisé.</textarea></div>
+      </div>
+    </div>
+
+    <!-- TAB OFFRES -->
+    <div id="tab-offres" style="display:none">
+      <div class="admin-tip"><strong>💡 Produits</strong><br>Modifiez, ajoutez ou supprimez des produits librement.</div>
+      <div class="admin-card-list" id="offres-admin-list"></div>
+      <button class="admin-btn admin-btn-secondary" onclick="addOffre()">+ Ajouter une offre</button>
+    </div>
+
+    <!-- TAB AVIS -->
+    <div id="tab-avis" style="display:none">
+      <div class="admin-tip"><strong>💡 Témoignages</strong><br>Ajoutez vos vrais avis clients ici.</div>
+      <div class="admin-card-list" id="avis-admin-list"></div>
+      <button class="admin-btn admin-btn-secondary" onclick="addAvis()">+ Ajouter un témoignage</button>
+    </div>
+
+    <!-- TAB FAQ -->
+    <div id="tab-faq" style="display:none">
+      <div class="admin-tip"><strong>💡 FAQ</strong><br>Gérez les questions fréquentes de vos clients.</div>
+      <div class="admin-card-list" id="faq-admin-list"></div>
+      <button class="admin-btn admin-btn-secondary" onclick="addFaq()">+ Ajouter une question</button>
+    </div>
+
+    <!-- TAB CONTACT -->
+    <div id="tab-contact" style="display:none">
+      <div class="admin-tip whatsapp-tip">
+        <strong>💬 WhatsApp activé !</strong><br>
+        Quand un visiteur clique sur "Commander via WhatsApp", un message pré-rempli s'ouvre automatiquement avec ses infos. Pour changer votre numéro, modifiez la ligne <strong>WA_NUMBER</strong> dans le code source du fichier HTML (cherchez "MODIFIER ICI").
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">Informations affichées</div>
+        <div class="field-group"><label class="field-label">Adresse</label><input class="field-input" id="f-adresse" value="Foyet, Foumban — Région de l'Ouest, Cameroun"></div>
+        <div class="field-group"><label class="field-label">Téléphone affiché</label><input class="field-input" id="f-tel" value="+237 6XX XXX XXX"></div>
+        <div class="field-group"><label class="field-label">Horaires</label><input class="field-input" id="f-horaires" value="Disponible 7j/7 de 8h à 20h"></div>
+        <div class="field-group"><label class="field-label">Email affiché</label><input class="field-input" id="f-email" value="contact@naturelle-miel.cm"></div>
+        <div class="field-group"><label class="field-label">Zones de livraison</label><input class="field-input" id="f-zones" value="Foumban · Bafoussam · Yaoundé — Autres villes sur demande"></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-title">Réseaux sociaux</div>
+        <div class="field-group"><label class="field-label">Lien Facebook</label><input class="field-input" id="f-fb" value="#" placeholder="https://facebook.com/naturelle"></div>
+        <div class="field-group"><label class="field-label">Lien Instagram</label><input class="field-input" id="f-ig" value="#" placeholder="https://instagram.com/naturelle"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="apply-btn">
+    <button class="admin-btn admin-btn-primary" onclick="applyChanges()">✅ Appliquer les modifications</button>
+    <button class="admin-btn admin-btn-secondary" onclick="exportSite()">💾 Exporter le site (HTML)</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SITE VITRINE
+════════════════════════════════════════ -->
+
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">Natur<span>'elle</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#offres">Nos offres</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Commander</a></li>
+  </ul>
+  <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="accueil">
+  <div class="hero-content">
+    <div class="hero-badge" id="site-badge">🌿 100% Bio · Foumban, Cameroun</div>
+    <h1 class="hero-title"><span id="site-title1">Le miel de savane,</span><br><span class="accent" id="site-title2">pur comme nature.</span></h1>
+    <p class="hero-sub" id="site-sub">Récolté artisanalement dans les savanes de l'Ouest Cameroun, notre miel est un trésor naturel — sans additifs, sans chauffage, sans compromis sur la qualité.</p>
+    <div class="hero-btns">
+      <a href="#offres" class="btn-primary">🍯 Découvrir nos offres</a>
+      <a href="#" class="btn-whatsapp" onclick="waQuick(event,'Bonjour ! Je viens de visiter votre site et je souhaite commander du miel Natur\'elle. Pouvez-vous me renseigner ?')" style="margin-top:0;width:auto;padding:14px 28px;font-size:.95rem">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander sur WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="site-s1v">100%</div><div class="stat-label" id="site-s1l">Naturel & Bio</div></div>
+      <div class="stat"><div class="stat-num" id="site-s2v">Foyet</div><div class="stat-label" id="site-s2l">Foumban, Cameroun</div></div>
+      <div class="stat"><div class="stat-num" id="site-s3v">Artisan</div><div class="stat-label" id="site-s3l">Récolte manuelle</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="honey-jar-wrap">
+      <div class="honey-blob"></div>
+      <img class="honey-hero-img" id="honey-hero-img" src="" alt="Natur'elle">
+      <div class="honey-icon" id="honey-icon">🍯</div>
+      <div class="floating-tag ft1">🌿 100% Bio</div>
+      <div class="floating-tag ft2">⭐ Premium</div>
+      <div class="floating-tag ft3">🏡 Artisanal</div>
+    </div>
+  </div>
+</section>
+
+<div class="valeurs-banner">
+  <div class="valeur-item">Authentique</div>
+  <div class="valeur-item">Local & Camerounais</div>
+  <div class="valeur-item">Bien-être naturel</div>
+  <div class="valeur-item">Qualité premium</div>
+  <div class="valeur-item">Sans additifs</div>
+  <div class="valeur-item">Récolte artisanale</div>
+</div>
+
+<section id="apropos" class="reveal">
+  <div class="apropos-visual">
+    <div class="apropos-card">
+      <img class="apropos-card-img" id="apropos-card-img" src="" alt="">
+      <div id="apropos-emoji" style="font-size:3.5rem;margin-bottom:16px">🌾</div>
+      <h3 id="site-ap-ct" style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--brun);margin-bottom:12px">La savane de l'Ouest Cameroun</h3>
+      <p id="site-ap-cx" style="font-size:.9rem;color:var(--gris);line-height:1.7">Nichée dans les hauts plateaux de la région de l'Ouest, la savane de Foyet offre une biodiversité exceptionnelle.</p>
+    </div>
+    <div class="apropos-map"><div class="map-icon">📍</div><div class="map-text"><h4 id="site-loc1">Foyet, Foumban</h4><p id="site-loc2">Région de l'Ouest Cameroun · Altitude 1 000–1 400 m</p></div></div>
+  </div>
+  <div class="apropos-content">
+    <div class="section-label">Notre histoire</div>
+    <h2 class="section-title">Une passion pour le <em>miel vrai</em></h2>
+    <p class="section-sub" id="site-ap-tx">Natur'elle est née d'une conviction simple : le meilleur miel est celui qui respecte la nature, l'abeille et le consommateur.</p>
+    <div class="apropos-points">
+      <div class="point"><div class="point-icon">🐝</div><div class="point-text"><h4>Ruchers naturels & préservés</h4><p>Nos ruches sont installées dans des zones vierges de la savane de Foyet, loin de tout traitement chimique agricole.</p></div></div>
+      <div class="point"><div class="point-icon">🤲</div><div class="point-text"><h4>Récolte artisanale et respectueuse</h4><p>Chaque extraction est réalisée à la main, sans chauffage ni filtration excessive pour préserver tous les nutriments.</p></div></div>
+      <div class="point"><div class="point-icon">🌍</div><div class="point-text"><h4>Valorisation du terroir camerounais</h4><p>Nous sommes fiers de proposer un produit 100% local, ambassadeur de la richesse naturelle de l'Ouest Cameroun.</p></div></div>
+    </div>
+    <a href="#" class="wa-section-btn" onclick="waQuick(event,'Bonjour ! J\'ai lu votre histoire sur le site Natur\'elle et je souhaite commander votre miel de savane. Pouvez-vous me renseigner ?')" style="margin-top:28px">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Nous contacter sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<section id="offres" class="reveal">
+  <div style="text-align:center;margin-bottom:60px">
+    <div class="section-label" style="justify-content:center">Nos produits</div>
+    <h2 class="section-title">Choisissez votre <em>miel</em></h2>
+    <p class="section-sub" style="margin:0 auto">Tous nos miels sont récoltés à Foyet, conditionnés avec soin et livrés frais.</p>
+  </div>
+  <div class="offres-grid" id="offres-grid"></div>
+  <p class="offres-note" id="site-livraison">📦 Livraison disponible à Foumban, Bafoussam et Yaoundé · <strong>Commandes en gros bienvenues</strong> · Contactez-nous pour un devis personnalisé.</p>
+  <div style="text-align:center;margin-top:32px">
+    <a href="#" class="wa-section-btn" onclick="waQuick(event,'Bonjour ! Je souhaite commander du miel Natur\'elle. Pouvez-vous me donner les détails de commande et de livraison ?')">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander directement sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<section id="pourquoi" class="reveal">
+  <div style="text-align:center;margin-bottom:60px">
+    <div class="section-label" style="justify-content:center;color:var(--or-pale)">Pourquoi Natur'elle ?</div>
+    <h2 class="section-title" style="color:var(--creme)">Un miel différent,<br><em>vraiment.</em></h2>
+    <p class="section-sub" style="margin:0 auto;color:rgba(253,246,233,.65)">Voici ce qui distingue notre miel des produits industriels.</p>
+  </div>
+  <div class="pourquoi-grid">
+    <div class="raison-card"><span class="raison-icon">🌿</span><div class="raison-title">100% Naturel</div><p class="raison-desc">Aucun sucre ajouté, aucun édulcorant, aucun conservateur. Juste du miel pur issu de la savane.</p></div>
+    <div class="raison-card"><span class="raison-icon">🔥</span><div class="raison-title">Non pasteurisé</div><p class="raison-desc">Pas de chauffage excessif. Tous les enzymes, pollens et nutriments sont intégralement préservés.</p></div>
+    <div class="raison-card"><span class="raison-icon">📍</span><div class="raison-title">Terroir identifié</div><p class="raison-desc">Chaque pot est traçable jusqu'à ses ruches à Foyet. Vous savez exactement d'où vient votre miel.</p></div>
+    <div class="raison-card"><span class="raison-icon">💚</span><div class="raison-title">Alternative saine</div><p class="raison-desc">Sucre naturel à index glycémique modéré. Idéal pour les sportifs, les enfants et les familles healthy.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:48px">
+    <a href="#" class="wa-section-btn dark" onclick="waQuick(event,'Bonjour ! Je suis convaincu(e) par vos arguments et souhaite commander du miel Natur\'elle. Comment procéder ?')">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Je veux commander maintenant
+    </a>
+  </div>
+</section>
+
+<section id="temoignages" class="reveal">
+  <div style="text-align:center;margin-bottom:56px">
+    <div class="section-label" style="justify-content:center">Ce qu'ils en disent</div>
+    <h2 class="section-title">Nos clients <em>adorent</em></h2>
+  </div>
+  <div class="temoignages-grid" id="temoignages-grid"></div>
+  <div style="text-align:center;margin-top:44px">
+    <a href="#" class="wa-section-btn" onclick="waQuick(event,'Bonjour ! J\'ai lu les avis sur votre site et je souhaite commander du miel Natur\'elle. Quels produits sont disponibles ?')">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Rejoindre nos clients satisfaits 🍯
+    </a>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <div style="text-align:center;margin-bottom:56px">
+    <div class="section-label" style="justify-content:center">Foire aux questions</div>
+    <h2 class="section-title">Vos questions,<br><em>nos réponses</em></h2>
+  </div>
+  <div class="faq-list" id="faq-list"></div>
+  <div style="text-align:center;margin-top:44px">
+    <p style="font-size:.9rem;color:var(--gris);margin-bottom:16px">Une question qui n'est pas dans la liste ?</p>
+    <a href="#" class="wa-section-btn" onclick="waQuick(event,'Bonjour ! J\'ai une question au sujet de votre miel Natur\'elle. Pouvez-vous m\'aider ?')">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Posez-nous votre question sur WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT avec WhatsApp -->
+<section id="contact" class="reveal">
+  <div class="contact-info">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Passez votre<br><em>commande</em></h2>
+    <p class="section-sub">Remplissez le formulaire — votre message s'ouvrira directement dans WhatsApp !</p>
+    <div class="contact-details">
+      <div class="contact-item"><div class="ci-icon">📍</div><div class="ci-info"><h4>Localisation</h4><p id="site-adresse">Foyet, Foumban — Région de l'Ouest, Cameroun</p></div></div>
+      <div class="contact-item"><div class="ci-icon">📱</div><div class="ci-info"><h4>WhatsApp / Téléphone</h4><p id="site-tel">+237 6XX XXX XXX<br><span id="site-horaires">Disponible 7j/7 de 8h à 20h</span></p></div></div>
+      <div class="contact-item"><div class="ci-icon">📧</div><div class="ci-info"><h4>Email</h4><p id="site-email">contact@naturelle-miel.cm</p></div></div>
+      <div class="contact-item"><div class="ci-icon">🚚</div><div class="ci-info"><h4>Zones de livraison</h4><p id="site-zones">Foumban · Bafoussam · Yaoundé — Autres villes sur demande</p></div></div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap reveal">
+    <div class="form-title">Commander via WhatsApp</div>
+    <p class="form-sub">Remplissez vos infos — votre commande sera envoyée directement sur notre WhatsApp 💬</p>
+    <div class="form-grid">
+      <div class="form-group"><label>Prénom *</label><input type="text" id="wa-prenom" placeholder="Votre prénom"></div>
+      <div class="form-group"><label>Nom *</label><input type="text" id="wa-nom" placeholder="Votre nom"></div>
+      <div class="form-group"><label>Téléphone</label><input type="tel" id="wa-tel" placeholder="+237 6XX XXX XXX"></div>
+      <div class="form-group"><label>Ville</label><input type="text" id="wa-ville" placeholder="Votre ville"></div>
+      <div class="form-group form-full">
+        <label>Produit souhaité</label>
+        <select id="wa-produit"><option value="">Choisissez un produit...</option></select>
+      </div>
+      <div class="form-group form-full">
+        <label>Message / Précisions</label>
+        <textarea id="wa-message" placeholder="Quantité souhaitée, adresse de livraison, questions..."></textarea>
+      </div>
+    </div>
+    <a href="#" class="btn-whatsapp" id="wa-btn" onclick="sendWhatsApp(event)">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander via WhatsApp
+    </a>
+    <p class="wa-note">📲 Un clic suffit — WhatsApp s'ouvre avec votre message pré-rempli.<br>Nous vous répondons dans les plus brefs délais !</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Natur<span>'elle</span></div>
+      <p class="footer-desc">Miel de savane pur, naturel et 100% bio, récolté artisanalement à Foyet, Foumban. Authentique • Local • Bien-être • Qualité premium.</p>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#offres">Nos offres</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Nous contacter</h4><ul>
+      <li><a href="#" id="footer-wa-link">💬 WhatsApp</a></li>
+      <li><a href="#" id="footer-fb">📘 Facebook</a></li>
+      <li><a href="#" id="footer-ig">📸 Instagram</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Natur'elle — Fait avec <span class="heart">♥</span> à Foumban, Cameroun</p>
+    <div class="social-links">
+      <a href="#" class="social-link whatsapp-social" id="social-wa" title="WhatsApp">💬</a>
+      <a href="#" class="social-link" id="social-fb" title="Facebook">f</a>
+      <a href="#" class="social-link" id="social-ig" title="Instagram">📷</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ════════════ DATA ════════════
+const data = {
+  offres: [
+    {id:1,emoji:'🍯',nom:'Miel de Savane 250g',desc:'Format idéal pour découvrir notre miel. Parfait pour la dégustation quotidienne ou en cadeau.',features:['Miel pur, non pasteurisé','Récolte manuelle artisanale','Sans additifs ni conservateurs','Pot en verre recyclable'],prix:'2 500',unite:'FCFA / pot',featured:false,img:''},
+    {id:2,emoji:'🏆',nom:'Miel de Savane 500g',desc:'Notre format le plus apprécié. Pour toute la famille au quotidien — petit-déjeuner, tisanes, cuisine saine.',features:['Miel pur, non pasteurisé','Arômes floraux intenses','Riche en enzymes naturels','Pot en verre avec certificat'],prix:'4 500',unite:'FCFA / pot',featured:true,img:''},
+    {id:3,emoji:'🎁',nom:'Coffret Cadeau 1 kg',desc:'Un coffret premium contenant 2 × 500g. Idéal pour offrir ou pour se constituer une belle réserve.',features:['2 pots de 500g sélectionnés','Emballage cadeau inclus','Livraison soignée & sécurisée','Idéal cadeaux corporate'],prix:'8 000',unite:'FCFA / coffret',featured:false,img:''},
+  ],
+  avis: [
+    {id:1,texte:'"Le meilleur miel que j\'ai jamais goûté ! On sent vraiment le terroir, c\'est riche et parfumé. Je l\'utilise chaque matin dans mon lait chaud."',auteur:'Sandrine M.',lieu:'Yaoundé — Cliente fidèle',stars:5,img:''},
+    {id:2,texte:'"J\'achète pour toute ma famille. Mes enfants adorent et je suis rassurée de leur donner quelque chose de 100% naturel. La qualité est constante !"',auteur:'Christelle B.',lieu:'Bafoussam — Maman de 3 enfants',stars:5,img:''},
+    {id:3,texte:'"Passionné de fitness, j\'ai remplacé le sucre raffiné par ce miel depuis 6 mois. La différence est incroyable. En plus de soutenir un producteur local !"',auteur:'David K.',lieu:'Douala — Coach sportif',stars:5,img:''},
+  ],
+  faq: [
+    {id:1,q:"Qu'est-ce qui rend votre miel « 100% pur » ?",r:"Notre miel est récolté directement depuis les ruches sauvages de la savane de Foyet, sans aucun ajout de sucre, d'eau, de sirop ou d'arôme artificiel. Il n'est pas chauffé au-delà de 37°C, ce qui préserve tous ses enzymes, pollens et propriétés nutritives naturelles."},
+    {id:2,q:"Est-il certifié biologique ?",r:"Nos ruches sont situées dans une zone de savane préservée, loin de tout usage de pesticides. Nos pratiques respectent rigoureusement les normes bio. Nous sommes en cours de certification officielle."},
+    {id:3,q:"Mon miel a cristallisé, est-ce normal ?",r:"Oui, et c'est même un signe de qualité ! La cristallisation est un processus naturel du miel pur. Pour le ramollir, placez simplement votre pot dans un bain-marie à moins de 40°C. Ne le chauffez jamais au micro-ondes."},
+    {id:4,q:"Comment puis-je passer une commande ?",r:"Cliquez sur le bouton WhatsApp dans la section Contact. Un message pré-rempli s'ouvrira automatiquement. Nous confirmons votre commande sous 24h."},
+    {id:5,q:"Faites-vous des commandes en gros ?",r:"Absolument ! Nous proposons des tarifs préférentiels pour les épiceries, boutiques bio, restaurants et entreprises. Contactez-nous via WhatsApp en précisant vos besoins."},
+    {id:6,q:"Quelle est la durée de conservation ?",r:"Le miel pur se conserve indéfiniment dans un endroit sec, à l'abri de la lumière. Nous recommandons de consommer dans les 2 ans suivant l'ouverture. La date de récolte est indiquée sur chaque étiquette."},
+  ]
+};
+let nextId = 100;
+
+// ════════════ WHATSAPP ════════════
+// Bouton rapide avec message pré-défini (sections)
+function waQuick(e, msg) {
+  e.preventDefault();
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// Bouton flottant
+function waFloat() {
+  const msg = "Bonjour ! Je visite votre site Natur'elle et je souhaite avoir des informations sur votre miel de savane. 🍯";
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function sendWhatsApp(e) {
+  e.preventDefault();
+  const prenom  = document.getElementById('wa-prenom').value.trim();
+  const nom     = document.getElementById('wa-nom').value.trim();
+  const tel     = document.getElementById('wa-tel').value.trim();
+  const ville   = document.getElementById('wa-ville').value.trim();
+  const produit = document.getElementById('wa-produit').value;
+  const msg     = document.getElementById('wa-message').value.trim();
+
+  if(!prenom && !nom) { alert('Merci d\'entrer au moins votre prénom ou nom.'); return; }
+
+  let text = `🍯 *Nouvelle commande Natur'elle*\n\n`;
+  if(prenom||nom) text += `👤 *Nom :* ${prenom} ${nom}\n`;
+  if(tel)         text += `📱 *Tél :* ${tel}\n`;
+  if(ville)       text += `📍 *Ville :* ${ville}\n`;
+  if(produit)     text += `🛒 *Produit :* ${produit}\n`;
+  if(msg)         text += `\n💬 *Message :* ${msg}\n`;
+  text += `\n_Message envoyé depuis naturelle-miel.cm_`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+function updateWaLinks() {
+  const url = `https://wa.me/${WA_NUMBER}`;
+  const el1 = document.getElementById('footer-wa-link'); if(el1) el1.href = url;
+  const el2 = document.getElementById('social-wa'); if(el2) el2.href = url;
+}
+
+function updateFormSelect() {
+  const sel = document.getElementById('wa-produit');
+  sel.innerHTML = '<option value="">Choisissez un produit...</option>' +
+    data.offres.map(o=>`<option>${o.nom} — ${o.prix} FCFA</option>`).join('') +
+    '<option>Commande en gros / Revendeur</option><option>Autre demande</option>';
+}
+
+// ════════════ RENDER ════════════
+function renderOffres() {
+  const grid = document.getElementById('offres-grid');
+  grid.innerHTML = data.offres.map(o=>`
+    <div class="offre-card${o.featured?' featured':''}">
+      ${o.featured?'<div class="offre-badge">⭐ Best-seller</div>':''}
+      <div class="offre-img">${o.img?`<img src="${o.img}" alt="${o.nom}">`:''}
+        <span class="offre-emoji" style="${o.img?'opacity:.15':''}">${o.emoji}</span>
+      </div>
+      <div class="offre-body">
+        <div class="offre-name">${o.nom}</div>
+        <p class="offre-desc">${o.desc}</p>
+        <ul class="offre-features">${o.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+        <div class="offre-price"><span class="price-num">${o.prix} F</span><span class="price-unit">${o.unite}</span></div>
+        <a href="#contact" class="btn-offre ${o.featured?'btn-offre-or':'btn-offre-out'}">Commander</a>
+      </div>
+    </div>`).join('');
+  updateFormSelect();
+}
+
+function renderAvis() {
+  document.getElementById('temoignages-grid').innerHTML = data.avis.map(a=>`
+    <div class="temoignage-card">
+      <div class="stars">${'★'.repeat(a.stars)}${'☆'.repeat(5-a.stars)}</div>
+      <p class="temoignage-text">${a.texte}</p>
+      <div class="temoignage-author">
+        <div class="author-avatar">${a.img?`<img src="${a.img}" alt="">`:'👤'}</div>
+        <div class="author-info"><h5>${a.auteur}</h5><span>${a.lieu}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderFaq() {
+  document.getElementById('faq-list').innerHTML = data.faq.map(f=>`
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">${f.q}<span class="faq-chevron">▾</span></button>
+      <div class="faq-answer"><p>${f.r}</p></div>
+    </div>`).join('');
+}
+
+// ════════════ ADMIN LISTS ════════════
+function renderAdminOffres() {
+  document.getElementById('offres-admin-list').innerHTML = data.offres.map(o=>`
+    <div class="admin-card-item">
+      <div class="admin-card-item-header">
+        <span class="admin-card-item-title">${o.emoji} ${o.nom}</span>
+        <div class="admin-card-item-actions">
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="editOffre(${o.id})">✏️</button>
+          <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteOffre(${o.id})">🗑</button>
+        </div>
+      </div>
+      <div style="font-size:.78rem;color:rgba(253,246,233,.4)">${o.prix} FCFA · ${o.featured?'⭐ Best-seller':'Standard'}</div>
+    </div>`).join('');
+}
+
+function renderAdminAvis() {
+  document.getElementById('avis-admin-list').innerHTML = data.avis.map(a=>`
+    <div class="admin-card-item">
+      <div class="admin-card-item-header">
+        <span class="admin-card-item-title">👤 ${a.auteur}</span>
+        <div class="admin-card-item-actions">
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="editAvis(${a.id})">✏️</button>
+          <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteAvis(${a.id})">🗑</button>
+        </div>
+      </div>
+      <div style="font-size:.78rem;color:rgba(253,246,233,.4)">${a.lieu}</div>
+    </div>`).join('');
+}
+
+function renderAdminFaq() {
+  document.getElementById('faq-admin-list').innerHTML = data.faq.map(f=>`
+    <div class="admin-card-item">
+      <div class="admin-card-item-header">
+        <span class="admin-card-item-title" style="font-size:.8rem">${f.q.substring(0,55)}…</span>
+        <div class="admin-card-item-actions">
+          <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="editFaq(${f.id})">✏️</button>
+          <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteFaq(${f.id})">🗑</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ════════════ MODALS ════════════
+function modal(html) { document.body.insertAdjacentHTML('beforeend',`<div id="modal-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20000;display:flex;align-items:center;justify-content:center;padding:16px">${html}</div>`); }
+function closeModal() { document.getElementById('modal-overlay')?.remove(); }
+
+function editOffre(id) {
+  const o = data.offres.find(x=>x.id===id);
+  modal(`<div style="background:#1a0e06;border:1px solid rgba(200,146,42,.3);border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:28px">
+    <h3 style="color:var(--or-pale);font-size:1rem;margin-bottom:20px">✏️ Modifier l'offre</h3>
+    <div class="field-group"><label class="field-label">Emoji</label><input class="field-input" id="mo-emoji" value="${o.emoji}"></div>
+    <div class="field-group"><label class="field-label">Nom du produit</label><input class="field-input" id="mo-nom" value="${o.nom}"></div>
+    <div class="field-group"><label class="field-label">Description</label><textarea class="field-textarea" id="mo-desc">${o.desc}</textarea></div>
+    <div class="field-group"><label class="field-label">Caractéristiques (une par ligne)</label><textarea class="field-textarea" id="mo-feat" style="min-height:100px">${o.features.join('\n')}</textarea></div>
+    <div class="field-group"><label class="field-label">Prix (chiffres)</label><input class="field-input" id="mo-prix" value="${o.prix}"></div>
+    <div class="field-group"><label class="field-label">Unité</label><input class="field-input" id="mo-unite" value="${o.unite}"></div>
+    <div class="field-group"><label class="field-label" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="mo-feat-check" ${o.featured?'checked':''}> Best-seller</label></div>
+    <div class="field-group"><label class="field-label">Image produit</label>
+      <div class="img-upload-area" onclick="document.getElementById('mo-img').click()">
+        <div class="img-preview-wrap"><img id="mo-img-prev" class="img-preview ${o.img?'show':''}" src="${o.img}"></div>
+        <input type="file" id="mo-img" accept="image/*" onchange="previewModalImg(this,'mo-img-prev')">
+        <div class="img-upload-label"><strong>📷</strong>Photo du produit</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="admin-btn admin-btn-primary" style="flex:1" onclick="saveOffre(${id})">✅ Sauvegarder</button>
+      <button class="admin-btn admin-btn-secondary" style="flex:1" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>`);
+}
+
+function saveOffre(id) {
+  const o = data.offres.find(x=>x.id===id);
+  o.emoji    = document.getElementById('mo-emoji').value;
+  o.nom      = document.getElementById('mo-nom').value;
+  o.desc     = document.getElementById('mo-desc').value;
+  o.features = document.getElementById('mo-feat').value.split('\n').filter(x=>x.trim());
+  o.prix     = document.getElementById('mo-prix').value;
+  o.unite    = document.getElementById('mo-unite').value;
+  o.featured = document.getElementById('mo-feat-check').checked;
+  const p    = document.getElementById('mo-img-prev');
+  if(p?.classList.contains('show')) o.img = p.src;
+  closeModal(); renderOffres(); renderAdminOffres();
+}
+
+function addOffre() {
+  const id = ++nextId;
+  data.offres.push({id,emoji:'🍯',nom:'Nouveau produit',desc:'Description',features:['Caractéristique 1'],prix:'0',unite:'FCFA / pot',featured:false,img:''});
+  renderAdminOffres(); editOffre(id);
+}
+
+function deleteOffre(id) {
+  if(confirm('Supprimer cette offre ?')) { data.offres=data.offres.filter(x=>x.id!==id); renderOffres(); renderAdminOffres(); }
+}
+
+function editAvis(id) {
+  const a = data.avis.find(x=>x.id===id);
+  modal(`<div style="background:#1a0e06;border:1px solid rgba(200,146,42,.3);border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:28px">
+    <h3 style="color:var(--or-pale);font-size:1rem;margin-bottom:20px">✏️ Modifier le témoignage</h3>
+    <div class="field-group"><label class="field-label">Texte</label><textarea class="field-textarea" id="ma-tx">${a.texte}</textarea></div>
+    <div class="field-group"><label class="field-label">Auteur</label><input class="field-input" id="ma-au" value="${a.auteur}"></div>
+    <div class="field-group"><label class="field-label">Lieu / Description</label><input class="field-input" id="ma-li" value="${a.lieu}"></div>
+    <div class="field-group"><label class="field-label">Note (1–5)</label><input class="field-input" id="ma-st" type="number" min="1" max="5" value="${a.stars}"></div>
+    <div class="field-group"><label class="field-label">Photo de profil</label>
+      <div class="img-upload-area" onclick="document.getElementById('ma-img').click()">
+        <div class="img-preview-wrap"><img id="ma-img-prev" class="img-preview ${a.img?'show':''}" src="${a.img}"></div>
+        <input type="file" id="ma-img" accept="image/*" onchange="previewModalImg(this,'ma-img-prev')">
+        <div class="img-upload-label"><strong>📷</strong>Photo optionnelle</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="admin-btn admin-btn-primary" style="flex:1" onclick="saveAvis(${id})">✅ Sauvegarder</button>
+      <button class="admin-btn admin-btn-secondary" style="flex:1" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>`);
+}
+
+function saveAvis(id) {
+  const a = data.avis.find(x=>x.id===id);
+  a.texte=document.getElementById('ma-tx').value; a.auteur=document.getElementById('ma-au').value;
+  a.lieu=document.getElementById('ma-li').value; a.stars=parseInt(document.getElementById('ma-st').value)||5;
+  const p=document.getElementById('ma-img-prev'); if(p?.classList.contains('show')) a.img=p.src;
+  closeModal(); renderAvis(); renderAdminAvis();
+}
+
+function addAvis() {
+  const id=++nextId;
+  data.avis.push({id,texte:'"Votre témoignage ici..."',auteur:'Prénom N.',lieu:'Ville',stars:5,img:''});
+  renderAdminAvis(); editAvis(id);
+}
+
+function deleteAvis(id) {
+  if(confirm('Supprimer ?')) { data.avis=data.avis.filter(x=>x.id!==id); renderAvis(); renderAdminAvis(); }
+}
+
+function editFaq(id) {
+  const f = data.faq.find(x=>x.id===id);
+  modal(`<div style="background:#1a0e06;border:1px solid rgba(200,146,42,.3);border-radius:20px;width:100%;max-width:480px;padding:28px">
+    <h3 style="color:var(--or-pale);font-size:1rem;margin-bottom:20px">✏️ Modifier la question</h3>
+    <div class="field-group"><label class="field-label">Question</label><input class="field-input" id="mf-q" value="${f.q.replace(/"/g,'&quot;')}"></div>
+    <div class="field-group"><label class="field-label">Réponse</label><textarea class="field-textarea" id="mf-r" style="min-height:120px">${f.r}</textarea></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="admin-btn admin-btn-primary" style="flex:1" onclick="saveFaq(${id})">✅ Sauvegarder</button>
+      <button class="admin-btn admin-btn-secondary" style="flex:1" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>`);
+}
+
+function saveFaq(id) {
+  const f=data.faq.find(x=>x.id===id);
+  f.q=document.getElementById('mf-q').value; f.r=document.getElementById('mf-r').value;
+  closeModal(); renderFaq(); renderAdminFaq();
+}
+
+function addFaq() {
+  const id=++nextId;
+  data.faq.push({id,q:'Nouvelle question ?',r:'Réponse ici.'});
+  renderAdminFaq(); editFaq(id);
+}
+
+function deleteFaq(id) {
+  if(confirm('Supprimer ?')) { data.faq=data.faq.filter(x=>x.id!==id); renderFaq(); renderAdminFaq(); }
+}
+
+// ════════════ APPLY ════════════
+function applyChanges() {
+  const set=(id,fid)=>{ const e=document.getElementById(id),v=document.getElementById(fid)?.value; if(e&&v!==undefined) e.textContent=v; };
+  set('site-badge','f-badge'); set('site-title1','f-title1'); set('site-title2','f-title2');
+  set('site-sub','f-sub'); set('site-s1v','f-s1v'); set('site-s1l','f-s1l');
+  set('site-s2v','f-s2v'); set('site-s2l','f-s2l'); set('site-s3v','f-s3v'); set('site-s3l','f-s3l');
+  set('site-ap-ct','f-ap-ct'); set('site-ap-cx','f-ap-cx');
+  set('site-loc1','f-loc1'); set('site-loc2','f-loc2'); set('site-ap-tx','f-ap-tx');
+  document.getElementById('site-livraison').innerHTML = document.getElementById('f-livraison').value;
+  set('site-adresse','f-adresse'); set('site-tel','f-tel'); set('site-horaires','f-horaires');
+  set('site-email','f-email'); set('site-zones','f-zones');
+  const fb=document.getElementById('f-fb')?.value||'#';
+  const ig=document.getElementById('f-ig')?.value||'#';
+  ['footer-fb','social-fb'].forEach(id=>{ const e=document.getElementById(id); if(e) e.href=fb; });
+  ['footer-ig','social-ig'].forEach(id=>{ const e=document.getElementById(id); if(e) e.href=ig; });
+  showToast('✅ Modifications appliquées !');
+}
+
+// ════════════ IMAGES ════════════
+function previewHeroImg(input) {
+  if(!input.files[0]) return;
+  const r=new FileReader(); r.onload=e=>{
+    const p=document.getElementById('heroImgPreview'); p.src=e.target.result; p.classList.add('show');
+    p.nextElementSibling.style.display='flex';
+    const hi=document.getElementById('honey-hero-img'); hi.src=e.target.result; hi.classList.add('show');
+    document.getElementById('honey-icon').classList.add('hidden');
+  }; r.readAsDataURL(input.files[0]);
+}
+function removeHeroImg(ev) {
+  ev.stopPropagation();
+  ['heroImgPreview','honey-hero-img'].forEach(id=>{const e=document.getElementById(id);if(e){e.src='';e.classList.remove('show');}});
+  document.getElementById('heroImgInput').value='';
+  ev.target.style.display='none';
+  document.getElementById('honey-icon').classList.remove('hidden');
+}
+function previewAproposImg(input) {
+  if(!input.files[0]) return;
+  const r=new FileReader(); r.onload=e=>{
+    const p=document.getElementById('aproposImgPreview'); p.src=e.target.result; p.classList.add('show');
+    p.nextElementSibling.style.display='flex';
+    const ai=document.getElementById('apropos-card-img'); ai.src=e.target.result; ai.classList.add('show');
+    document.getElementById('apropos-emoji').style.display='none';
+  }; r.readAsDataURL(input.files[0]);
+}
+function removeAproposImg(ev) {
+  ev.stopPropagation();
+  ['aproposImgPreview','apropos-card-img'].forEach(id=>{const e=document.getElementById(id);if(e){e.src='';e.classList.remove('show');}});
+  document.getElementById('aproposImgInput').value='';
+  ev.target.style.display='none';
+  document.getElementById('apropos-emoji').style.display='';
+}
+function previewModalImg(input, previewId) {
+  if(!input.files[0]) return;
+  const r=new FileReader(); r.onload=e=>{ const p=document.getElementById(previewId); p.src=e.target.result; p.classList.add('show'); }; r.readAsDataURL(input.files[0]);
+}
+
+// ════════════ EXPORT ════════════
+function exportSite() {
+  applyChanges();
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='naturelle-site.html'; a.click();
+  showToast('💾 Site exporté ! Ouvrez naturelle-site.html dans votre navigateur.');
+}
+
+// ════════════ UI ════════════
+function toggleAdmin() {
+  document.getElementById('admin-panel').classList.toggle('open');
+  renderAdminOffres(); renderAdminAvis(); renderAdminFaq();
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.admin-body > div').forEach(t=>t.style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  (btn||event?.target)?.classList.add('active');
+  if(id==='tab-offres') renderAdminOffres();
+  if(id==='tab-avis') renderAdminAvis();
+  if(id==='tab-faq') renderAdminFaq();
+}
+
+function showToast(msg) {
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:90px;right:24px;z-index:99999;background:var(--vert);color:#fff;padding:12px 20px;border-radius:30px;font-family:Nunito,sans-serif;font-weight:700;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+  document.body.appendChild(t); setTimeout(()=>t.remove(),3000);
+}
+
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40));
+
+function toggleMenu() {
+  const l=document.getElementById('navLinks');
+  l.style.cssText=l.style.display==='flex'?'':'display:flex;position:absolute;top:70px;left:0;right:0;background:var(--creme);padding:20px 5%;border-bottom:1px solid var(--creme2);flex-direction:column;gap:16px';
+}
+
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{ if(window.innerWidth<=768) document.getElementById('navLinks').style.display='none'; }));
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+function toggleFaq(btn) {
+  const item=btn.parentElement;
+  document.querySelectorAll('.faq-item.open').forEach(i=>{if(i!==item)i.classList.remove('open')});
+  item.classList.toggle('open');
+}
+
+// ════════════ INIT ════════════
+renderOffres(); renderAvis(); renderFaq(); updateWaLinks();
+</script>
+</body>
+</html>
